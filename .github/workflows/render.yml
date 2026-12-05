@@ -19,11 +19,11 @@ jobs:
       - name: Install manim
         run: pip install manim
       - name: Render
-        run: manim -qm --format mp4 -o hello.mp4 scene.py Hello
+        run: manim -r 1080,1920 --fps 30 -o short2.mp4 scene.py Short2
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          f=$(find media -name hello.mp4 | head -1)
+          f=$(find media -name short2.mp4 | head -1)
           ls -la "$f"
-          gh release create "test-${{ github.run_number }}" "$f" --title "test render ${{ github.run_number }}" --notes "Hello scene render test"
+          gh release create "test-${{ github.run_number }}" "$f" --title "short2 render ${{ github.run_number }}" --notes "Short 2 visuals"
