@@ -70,8 +70,8 @@ class Short2(Scene):
 
         # ---- B: weight vs energy (4.1 - 12.9)
         self.until(4.4)
-        H, base, W = 7.5, -4.9, 2.4
-        xs = [-2.4, 2.4]
+        H, base, W = 7.5, -4.9, 1.9
+        xs = [-2.7, 2.7]
         outs = VGroup(*[
             Rectangle(width=W, height=H, stroke_color=GREY_B, stroke_width=3).move_to([x, base + H / 2, 0])
             for x in xs
@@ -97,8 +97,8 @@ class Short2(Scene):
         self.until(4.95)
         self.play(tr.animate.set_value(1), run_time=3.4, rate_func=smooth)
         self.until(9.0)
-        ten = T("10x", 76, GOLD).move_to([0, -0.5, 0])
-        sub = T("more energy\nthan its\nweight share", 28, WHITE).move_to([0, -2.2, 0])
+        ten = T("10x", 64, GOLD).move_to([0, -0.5, 0])
+        sub = T("more energy\nthan its\nweight share", 24, WHITE).move_to([0, -2.0, 0])
         self.play(FadeIn(ten, scale=1.5), FadeIn(sub), run_time=0.5)
         self.until(12.6)
         self.clear(0.25)
@@ -136,7 +136,7 @@ class Short2(Scene):
         lab = T("WHOLE BRAIN ACTIVE", 40, TEAL).move_to([0, -5.4, 0])
         self.play(FadeIn(grid), FadeIn(lab), run_time=0.5)
         self.until(20.7)
-        z = T("Z z z", 110, GOLD).move_to([2.2, 4.9, 0])
+        z = T("Z z z", 90, GOLD).move_to([2.6, 3.95, 0])
         self.play(Transform(lab, T("EVEN DURING SLEEP", 40, GOLD).move_to([0, -5.4, 0])), FadeIn(z, shift=UP * 0.4), run_time=0.5)
         self.until(21.5)
         self.clear(0.25)
