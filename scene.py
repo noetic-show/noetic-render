@@ -13,7 +13,7 @@ GOLD = "#ffd24a"
 TEAL = "#4fd1c5"
 RED = "#fc5c65"
 VIOLET = "#9b7bff"
-CY = -0.8
+CY = -0.7
 
 
 def T(s, size, color=WHITE):
@@ -24,8 +24,8 @@ def make_grid(lit_idx, lit_color=GOLD, base_color=DIM):
     dots = VGroup()
     for r in range(10):
         for c in range(10):
-            d = Dot(radius=0.2, color=base_color)
-            d.move_to([(c - 4.5) * 0.7, (4.5 - r) * 0.7 + CY, 0])
+            d = Dot(radius=0.26, color=base_color)
+            d.move_to([(c - 4.5) * 0.8, (4.5 - r) * 0.8 + CY, 0])
             dots.add(d)
     for i in lit_idx:
         dots[i].set_color(lit_color)
@@ -50,15 +50,15 @@ class Short2(Scene):
 
         # ---- A: the myth (0 - 4.1)
         grid = make_grid(lit)
-        lab = T("10% IN USE?", 46, GOLD).move_to([0, -5.0, 0])
-        sch = T("schematic: 100 brain regions", 26, GREY_B).move_to([0, -5.8, 0])
+        lab = T("10% IN USE?", 46, GOLD).move_to([0, -5.4, 0])
+        sch = T("schematic: 100 brain regions", 26, GREY_B).move_to([0, 3.7, 0])
         self.play(FadeIn(grid, lag_ratio=0.02), FadeIn(lab), run_time=1.2)
         self.play(FadeIn(sch), run_time=0.4)
         self.until(2.35)
         q = T("?", 320, WHITE).move_to(grid.get_center())
         self.play(FadeIn(q, scale=1.6), run_time=0.4)
         self.until(3.37)
-        self.play(FadeOut(q), Transform(lab, T("NO.", 70, RED).move_to([0, -5.0, 0])), run_time=0.25)
+        self.play(FadeOut(q), Transform(lab, T("NO.", 70, RED).move_to([0, -5.4, 0])), run_time=0.25)
         self.play(
             LaggedStart(*[d.animate.set_color(TEAL) for d in grid], lag_ratio=0.01),
             run_time=0.6,
@@ -68,8 +68,8 @@ class Short2(Scene):
 
         # ---- B: weight vs energy (4.1 - 12.9)
         self.until(4.12)
-        H, base, W = 7.5, -4.9, 1.9
-        xs = [-2.2, 2.2]
+        H, base, W = 7.5, -4.9, 1.5
+        xs = [-2.6, 2.6]
         outs = VGroup(*[
             Rectangle(width=W, height=H, stroke_color=GREY_B, stroke_width=3).move_to([x, base + H / 2, 0])
             for x in xs
@@ -95,8 +95,8 @@ class Short2(Scene):
         self.until(5.2)
         self.play(tr.animate.set_value(1), run_time=3.2, rate_func=smooth)
         self.until(9.2)
-        ten = T("10x", 90, GOLD).move_to([0, -0.5, 0])
-        sub = T("more energy\nthan its weight\nshare", 24, WHITE).move_to([0, -2.2, 0])
+        ten = T("10x", 76, GOLD).move_to([0, -0.5, 0])
+        sub = T("more energy\nthan its\nweight share", 22, WHITE).move_to([0, -2.2, 0])
         self.play(FadeIn(ten, scale=1.5), FadeIn(sub), run_time=0.5)
         self.until(12.6)
         self.clear(0.25)
@@ -104,15 +104,15 @@ class Short2(Scene):
         # ---- C: evolution (12.9 - 18.0)
         self.until(12.92)
         grid = make_grid(lit)
-        lab = T("COSTS 20% OF ENERGY", 38, TEAL).move_to([0, -5.0, 0])
+        lab = T("COSTS 20% OF ENERGY", 38, TEAL).move_to([0, -5.4, 0])
         self.play(FadeIn(grid, lag_ratio=0.01), FadeIn(lab), run_time=0.9)
         self.until(14.6)
-        self.play(Transform(lab, T("90% IDLE?", 60, RED).move_to([0, -5.0, 0])), run_time=0.3)
+        self.play(Transform(lab, T("90% IDLE?", 60, RED).move_to([0, -5.4, 0])), run_time=0.3)
         self.play(*[Indicate(grid[i], color=RED, scale_factor=1.3) for i in range(100) if i not in lit][:30], run_time=0.8)
         self.until(16.2)
         cross = Cross(grid, stroke_color=RED, stroke_width=14).scale(1.05)
         self.play(Create(cross), run_time=0.5)
-        self.play(Transform(lab, T("NOT PLAUSIBLE", 50, GOLD).move_to([0, -5.0, 0])), run_time=0.3)
+        self.play(Transform(lab, T("NOT PLAUSIBLE", 50, GOLD).move_to([0, -5.4, 0])), run_time=0.3)
         self.until(17.7)
         self.clear(0.25)
 
@@ -131,18 +131,18 @@ class Short2(Scene):
 
         flicker(grid)
         grid.add_updater(flicker)
-        lab = T("WHOLE BRAIN ACTIVE", 40, TEAL).move_to([0, -5.0, 0])
+        lab = T("WHOLE BRAIN ACTIVE", 40, TEAL).move_to([0, -5.4, 0])
         self.play(FadeIn(grid), FadeIn(lab), run_time=0.5)
         self.until(19.9)
-        z = T("Z z z", 80, GOLD).move_to([2.6, 3.0, 0])
-        self.play(Transform(lab, T("EVEN DURING SLEEP", 40, GOLD).move_to([0, -5.0, 0])), FadeIn(z, shift=UP * 0.4), run_time=0.5)
+        z = T("Z z z", 80, GOLD).move_to([2.8, 3.9, 0])
+        self.play(Transform(lab, T("EVEN DURING SLEEP", 40, GOLD).move_to([0, -5.4, 0])), FadeIn(z, shift=UP * 0.4), run_time=0.5)
         self.until(21.4)
         self.clear(0.25)
 
         # ---- E: small damage (21.7 - 28.4)
         self.until(21.72)
         grid = make_grid(range(100), TEAL)
-        lab = T("DAMAGE TO ANY SMALL AREA", 34, GOLD).move_to([0, -5.0, 0])
+        lab = T("DAMAGE TO ANY SMALL AREA", 34, GOLD).move_to([0, -5.4, 0])
         self.play(FadeIn(grid, lag_ratio=0.01), FadeIn(lab), run_time=0.8)
         self.until(23.4)
         cluster = [r * 10 + c for r in (4, 5, 6) for c in (5, 6, 7)]
@@ -151,7 +151,7 @@ class Short2(Scene):
         self.until(24.6)
         self.play(*[grid[i].animate.set_color(DIM) for i in cluster], run_time=0.5)
         self.until(26.0)
-        self.play(Transform(lab, T("= SOME LOSS", 64, RED).move_to([0, -5.0, 0])), run_time=0.4)
+        self.play(Transform(lab, T("= SOME LOSS", 64, RED).move_to([0, -5.4, 0])), run_time=0.4)
         self.until(28.0)
         self.clear(0.25)
 
