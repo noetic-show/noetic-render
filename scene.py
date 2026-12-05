@@ -1,4 +1,5 @@
 from manim import *
+import math
 import random
 
 config.pixel_width = 1080
