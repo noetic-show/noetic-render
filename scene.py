@@ -77,8 +77,8 @@ class Short2(Scene):
             for x in xs
         ])
         names = VGroup(
-            T("BODY WEIGHT", 36, TEAL).move_to([xs[0], base - 0.5, 0]),
-            T("ENERGY USE", 36, RED).move_to([xs[1], base - 0.5, 0]),
+            T("BODY WEIGHT", 28, TEAL).move_to([xs[0], base - 0.5, 0]),
+            T("ENERGY USE", 28, RED).move_to([xs[1], base - 0.5, 0]),
         )
         tr = ValueTracker(0)
 
@@ -150,7 +150,7 @@ class Short2(Scene):
         cluster = [r * 10 + c for r in (4, 5, 6) for c in (5, 6, 7)]
         box = SurroundingRectangle(VGroup(*[grid[i] for i in cluster]), color=RED, buff=0.15, stroke_width=6)
         self.play(Create(box), *[grid[i].animate.set_color(RED) for i in cluster], run_time=0.5)
-        self.until(24.6)
+        self.until(24.0)
         self.play(*[grid[i].animate.set_color(DIM) for i in cluster], run_time=0.5)
         self.until(24.7)
         self.play(Transform(lab, T("= SOME LOSS", 64, RED).move_to([0, -5.4, 0])), run_time=0.4)
